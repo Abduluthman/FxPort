@@ -15,7 +15,6 @@ jobs:
     env:
       FLASK_SKIP_DOTENV: '1'
       PYTHONDONTWRITEBYTECODE: '1'
-      FXPORT_WORKER_DIAGNOSTICS_ROOT: ${{ runner.temp }}/fxport-worker-timing
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -44,6 +43,8 @@ jobs:
       - name: Record verification-host startup
         run: python tools/verification_host.py --output verification-host.json
       - name: Synthetic acceptance including fresh and populated upgrades
+        env:
+          FXPORT_WORKER_DIAGNOSTICS_ROOT: ${{ runner.temp }}/fxport-worker-timing
         run: python -m pytest -q -W error --junitxml=verification.xml
       - name: Record local acceptance boundary
         run: python tools/acceptance_report.py --junit verification.xml --output local-decision.json
