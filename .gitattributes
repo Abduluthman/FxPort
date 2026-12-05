@@ -1,0 +1,2 @@
+# Preserve exact bytes of the checksum-verified offline screening corpus.
+data/common-password-sha256.txt -text
