@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+<header class="page-header"><h1>Add money</h1><p>Choose an amount to add to your wallet. Your balance updates after payment confirmation.</p></header>
+<div class="grid">
+    <div class="card card--stat">
+        <h2>Amount to add</h2>
+        <div class="field"><label for="amount">Amount</label><input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" /></div>
+        <span id="currency-label" class="muted"></span>
+        <button id="fund-btn" class="btn btn-primary" disabled>Continue to payment</button>
+        <p id="payment-message" role="status" aria-live="polite">Loading wallet...</p>
+    </div>
+    <aside class="context-panel">
+        <h2>Before you continue</h2>
+        <p class="muted">Your balance updates after payment confirmation. A checkout redirect alone does not confirm payment.</p><p>Keep your original payment reference if confirmation takes longer than expected.</p>
+    </aside>
+</div>
+<script nonce="{{ csp_nonce }}">
+document.addEventListener("DOMContentLoaded", async () => {
+    const availability = {{ {'paystack': config.PAYSTACK_ENABLED, 'stripe': config.STRIPE_ENABLED}|tojson }};
+    const button = document.getElementById("fund-btn");
+    const message = document.getElementById("payment-message");
+    const amountInput = document.getElementById("amount");
+    const params = new URLSearchParams(window.location.search);
+    let wallet = null;
+    let submittedAmount = null;
+    // Keep the same intent through failures/retries on this page.
+    const initiationKey = crypto.randomUUID();
+    try {
+        const reference = params.get("reference");
+        if (reference) {
+            await FxPortWallet.requestJson(`/api/payments/paystack/verify?reference=${encodeURIComponent(reference)}`);
+            notify("Payment confirmed.");
+            window.history.replaceState({}, document.title, "/fund-wallet");
+        } else if (params.get("session_id")) {
+            notify("Payment submitted. Confirmation may still be pending.");
+        }
+        wallet = await FxPortWallet.requestJson("/api/wallet");
+        document.getElementById("currency-label").textContent = wallet.currency;
+        const gateway = wallet.currency === "NGN" ? "paystack" : "stripe";
+        button.disabled = !availability[gateway];
+        message.textContent = button.disabled ? "Wallet funding is currently unavailable." : "Review the amount before continuing to checkout.";
+    } catch (error) {
+        message.textContent = error.message;
+    }
+    button.addEventListener("click", async () => {
+        if (!wallet || button.disabled) return;
+        const amount = submittedAmount ?? amountInput.value;
+        if (!Number.isFinite(Number(amount)) || Number(amount) <= 0) {
+            message.textContent = "Enter a positive amount.";
+            return;
+        }
+        button.disabled = true;
+        submittedAmount = amount; amountInput.disabled = true;
+        showLoading(true);
+        try {
+            const result = await FxPortWallet.requestJson("/api/payments/initiate", {
+                method: "POST", headers: { "Content-Type": "application/json", "Idempotency-Key": initiationKey }, body: JSON.stringify({ amount }),
+            });
+            window.location.href = result.checkout_url;
+        } catch (error) {
+            message.textContent = error.reference ? `${error.message} Reference: ${error.reference}` : error.message;
+            if (error.status === 400 && !error.uncertain) { submittedAmount = null; amountInput.disabled = false; }
+            else { button.textContent = "Retry the same payment request"; }
+            button.disabled = false;
+        } finally { showLoading(false); }
+    });
+});
+</script>
+<p class="support-link"><a href="/support">Get help with an account, order or payment</a></p>
+{% endblock %}

@@ -1,0 +1,247 @@
+[
+  {
+    "rule": "/",
+    "endpoint": "index",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/login",
+    "endpoint": "login",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/register",
+    "endpoint": "register",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/dashboard",
+    "endpoint": "dashboard",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/wallet",
+    "endpoint": "wallet",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/fund-wallet",
+    "endpoint": "fund-wallet",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/esim",
+    "endpoint": "esim",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/transactions",
+    "endpoint": "transactions",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/profile",
+    "endpoint": "profile",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/payment-success",
+    "endpoint": "payment_success",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/admin",
+    "endpoint": "admin",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/auth/register",
+    "endpoint": "api_register",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/auth/login",
+    "endpoint": "api_login",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/auth/profile",
+    "endpoint": "api_profile",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/auth/profile/update",
+    "endpoint": "api_profile_update",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/payments/initiate",
+    "endpoint": "initiate_payment",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/payments/paystack/initiate",
+    "endpoint": "paystack_initiate",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/payments/paystack/webhook",
+    "endpoint": "paystack_webhook",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/payments/paystack/verify",
+    "endpoint": "paystack_verify",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/payments/stripe/initiate",
+    "endpoint": "stripe_initiate",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/payments/stripe/webhook",
+    "endpoint": "stripe_webhook",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/transactions",
+    "endpoint": "api_transactions",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/transactions/<reference>/receipt",
+    "endpoint": "download_receipt",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/notifications",
+    "endpoint": "get_notifications",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/notifications/<int:notif_id>/read",
+    "endpoint": "mark_notification_read",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/esim/packages",
+    "endpoint": "get_esim_packages",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/esim/buy",
+    "endpoint": "buy_esim",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/admin/users",
+    "endpoint": "admin_users",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/admin/users",
+    "endpoint": "admin_create_user",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/admin/transactions",
+    "endpoint": "admin_transactions",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/admin/kyc/<int:user_id>/document",
+    "endpoint": "admin_view_kyc_document",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/admin/audit-logs",
+    "endpoint": "admin_audit_logs",
+    "methods": [
+      "GET"
+    ]
+  },
+  {
+    "rule": "/api/admin/users/<int:user_id>",
+    "endpoint": "admin_update_user",
+    "methods": [
+      "PATCH"
+    ]
+  },
+  {
+    "rule": "/api/admin/users/<int:user_id>/kyc",
+    "endpoint": "admin_update_kyc",
+    "methods": [
+      "POST"
+    ]
+  },
+  {
+    "rule": "/api/admin/users/<int:user_id>",
+    "endpoint": "admin_delete_user",
+    "methods": [
+      "DELETE"
+    ]
+  }
+]

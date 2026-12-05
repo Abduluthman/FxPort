@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+<header class="page-header"><h1>Your wallet. Your next journey.</h1><p>Your balance and recent activity, in one place.</p></header>
+<div class="grid dashboard-grid"><section><div class="balance-section"><p class="muted">Available to spend</p><p class="balance" id="wallet-balance" data-amount="0">Loading…</p><div class="actions"><a href="/fund-wallet" class="btn btn-primary">Add money</a><a href="/esim" class="btn btn-secondary">Find a travel plan</a></div></div><h2>Recent activity</h2><ul id="recent-transactions" class="transaction-list" aria-live="polite"></ul><a href="/transactions">View all transactions</a></section><aside class="context-panel"><h2>Getting ready to travel?</h2><p>Check your device supports eSIM and is network unlocked before choosing a plan.</p><p>Already placed an order? Follow its status before starting another purchase.</p><a href="/orders">View your orders</a></aside></div>
+<script nonce="{{ csp_nonce }}">
+document.addEventListener("DOMContentLoaded", async () => {
+    const list = document.getElementById("recent-transactions");
+    await FxPortWallet.load(document.getElementById("wallet-balance")).catch(error => console.error(error.message));
+    try {
+        const transactions = (await FxPortWallet.requestJson("/api/v2/history/transactions?limit=5")).items;
+        list.replaceChildren();
+        if (!transactions.length) list.textContent = "No transactions yet";
+        transactions.slice(0, 5).forEach(transaction => {
+            const row = document.createElement("li");
+            row.className = "transaction-row";
+            const description = document.createElement("div");
+            const title = document.createElement("strong");
+            title.textContent = transaction.type;
+            const amount = document.createElement("div");
+            amount.className = "muted";
+            amount.textContent = FxPortWallet.formatMoney(transaction.amount, transaction.currency);
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = transaction.status;
+            if (["pending", "success", "failed"].includes(transaction.status)) status.classList.add(transaction.status);
+            description.append(title, amount);
+            row.append(description, status);
+            list.append(row);
+        });
+    } catch (error) { list.textContent = "Transactions unavailable"; }
+});
+</script>
+    
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header"><h1>Payment confirmation</h1><p>We’ll check the original payment reference before confirming the result.</p></header><p id="page-status" role="status" aria-live="polite"></p><a href="/wallet">Wallet</a><script nonce="{{ csp_nonce }}">document.addEventListener("DOMContentLoaded",async()=>{const reference=new URLSearchParams(location.search).get("reference");const node=document.getElementById("page-status");if(!reference){node.textContent="Missing payment reference";return;}try{await FxPortApi.json(`/api/payments/paystack/verify?reference=${encodeURIComponent(reference)}`);node.textContent="Payment confirmed.";}catch(error){node.textContent=error.message;}});</script>
+<p class="support-link"><a href="/support">Get help with an account, order or payment</a></p>
+{% endblock %}

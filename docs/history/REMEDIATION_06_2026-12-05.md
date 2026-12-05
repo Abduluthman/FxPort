@@ -1,0 +1,15 @@
+# Remediation sequence 6: external setup checkpoint
+
+5 December 2026. Preparation documented; external implementation and acceptance remain pending. Release HOLD; original implementation count remains 22/29.
+
+The owner confirmed that no eSIM provider account/API access, Paystack test account, email delivery service or staging host is available and requested the necessary documentation. Work was therefore scoped to repository documentation. No new application mode, transport binding or external execution was introduced.
+
+The [Sequence 6 guide](../SEQUENCE_06_EXTERNAL_SETUP.md) records the current local/real integration boundaries, owner account/domain/mailbox/host prerequisites, ten dependency-ordered action items, contract/binding work, provider test authorization, fixed NGN commercial-offer review, privacy/support procedures, hosted CI/TLS, operational supervision and retained-copy recovery. The [blank acceptance record](../templates/EXTERNAL_ACCEPTANCE_RECORD.md) defines source/environment identity, expected/observed outcomes, financial checks, private evidence references, review and follow-up. It records no executed acceptance.
+
+Official eSIM Access, Paystack and Resend documentation was consulted on this date and linked in the guide. The sources inform setup and contract review; they do not establish an account, contract, free provisioning, mailbox ownership or authentic delivery evidence. Resend remains a provisional implementation target. Existing owner facts (Nigeria, FxPort, public mail addresses, Monday–Friday 9 a.m.–5 p.m. WAT and 48-hour response target) are preserved; registration/address, response-clock interpretation, staffing and approved retention/supplier policies remain unresolved.
+
+README, agent instructions, the implementation plan, remediation status and staging checklist now point to the guide without closing external gates. Two related documentation inconsistencies were corrected: the malformed active path/stale test count in SETUP and the outdated claim in TESTING that all browser tooling remains outside source.
+
+Validation for this documentation-only update checks local links, task IDs/dependencies, callback paths against source, unchanged FXP checkbox counts and preserved pre-existing source/private data/Git-index fingerprints. Source hygiene is checked. The application suite is not rerun for prose-only edits; the latest executed baseline remains sequence 5's 367 passing tests plus nine subtests and both synthetic browser policy modes. Earlier worker timing limitations remain recorded there.
+
+No account was created, agreement accepted, DNS changed, message sent, payment/provider call made, paid credit funded, CI triggered, key rotated, original/restored dataset migrated, source staged/pushed or service deployed. FXA-004–007 external acceptance and FXP-023–029 remain open. Next action: owner establishes S6-01 prerequisites, then engineering implements/reviews the corresponding staging binding and runs authorized authentic scenarios.

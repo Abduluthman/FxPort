@@ -1,0 +1,82 @@
+{
+  "status": "pass",
+  "chapters": 25,
+  "icons": 24,
+  "screens": 11,
+  "fonts": [
+    true,
+    true
+  ],
+  "layoutChecks": 44,
+  "textContrastPairs": [
+    {
+      "pair": "ink/white",
+      "ratio": 15.94
+    },
+    {
+      "pair": "text/white",
+      "ratio": 12.25
+    },
+    {
+      "pair": "muted/white",
+      "ratio": 6.73
+    },
+    {
+      "pair": "white/blue",
+      "ratio": 7.92
+    },
+    {
+      "pair": "blue/white",
+      "ratio": 7.92
+    },
+    {
+      "pair": "success/success-soft",
+      "ratio": 6.44
+    },
+    {
+      "pair": "warning/warning-soft",
+      "ratio": 6
+    },
+    {
+      "pair": "danger/danger-soft",
+      "ratio": 6.06
+    },
+    {
+      "pair": "info/info-soft",
+      "ratio": 7
+    },
+    {
+      "pair": "ink/lime",
+      "ratio": 12.11
+    }
+  ],
+  "boundaryContrast": 3.95,
+  "externalRequests": 0,
+  "scriptErrors": 0,
+  "checks": [
+    "section search",
+    "email errors",
+    "tab keyboard",
+    "filter/sort/pagination",
+    "purchase device check",
+    "uncertain result wording",
+    "modal focus return",
+    "country quote binding",
+    "activation privacy",
+    "refund reference and limit",
+    "empty/error/expired states",
+    "mobile menu",
+    "reduced motion"
+  ],
+  "staticAudit": {
+    "htmlFiles": 4,
+    "svgFiles": 41,
+    "localReferences": "pass",
+    "duplicateIds": 0,
+    "fontHashes": "pass",
+    "colorTokenParity": "pass",
+    "javascriptSyntax": "pass",
+    "excludedCssEffects": "absent"
+  },
+  "scope": "Standalone design kit only. Existing application code and retained data are not changed."
+}

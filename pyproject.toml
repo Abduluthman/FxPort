@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+minversion = "9.1"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-config --strict-markers"
+xfail_strict = true
+filterwarnings = [
+    "error::DeprecationWarning",
+    "error::PendingDeprecationWarning",
+]
+markers = [
+    "known_defect(identifier): registered, reproducible unfixed defect with a backlog owner",
+]

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div><h1 id="hero-title">Travel data.<br>A clear way through.</h1><p class="lead">An NGN wallet, travel eSIMs and a clear view of every order. Stay connected when your journey takes you further.</p><div class="actions"><a class="btn btn-primary" href="/register">Create account {{ icon('chevron') }}</a><a class="btn btn-secondary" href="/esim">Browse travel plans</a></div><p class="availability">We’re preparing our first release. Funding and eSIM purchases will be available after our payment and connectivity partners are approved.</p></div>
+  <div class="route-panel" aria-label="One account for your wallet, plans and orders"><h2>From planning<br>to connected.</h2><img src="{{ url_for('static', filename='design/patterns/route-reverse.svg') }}" alt="" width="400" height="120"><div class="route-labels"><span>Your wallet</span><span>Your plans</span><span>Your orders</span></div></div>
+</section>
+<section class="process" aria-labelledby="process-title"><div><h2 id="process-title">A little preparation.<br>A clearer journey.</h2><p class="muted">Choose a plan for yourself or someone travelling. Check that the intended device supports eSIM before purchasing.</p></div><ol><li><h3>Set up your account</h3><p>Verify your email and submit your identity document for review before funding or buying a plan.</p></li><li><h3>Review the full price</h3><p>See coverage, data allowance, validity and the all-inclusive NGN price before reserving wallet funds.</p></li><li><h3>Follow your order</h3><p>Check delivery status and open your private installation details once delivery is confirmed. Your receipt stays in your history.</p></li></ol></section>
+{% endblock %}

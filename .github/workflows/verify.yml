@@ -1,0 +1,78 @@
+name: Verify FxPort
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-sqlite:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      FLASK_SKIP_DOTENV: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      FXPORT_WORKER_DIAGNOSTICS_ROOT: ${{ runner.temp }}/fxport-worker-timing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install reviewed hashes
+        run: python -m pip --isolated install --require-hashes -r requirements-dev.txt
+      - name: Dependency and source checks
+        shell: pwsh
+        run: |
+          python -m pip check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python tools/source_hygiene.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Get-ChildItem static/js/*.js | ForEach-Object {
+            node --check $_.FullName
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Record verification-host startup
+        run: python tools/verification_host.py --output verification-host.json
+      - name: Synthetic acceptance including fresh and populated upgrades
+        run: python -m pytest -q -W error --junitxml=verification.xml
+      - name: Record local acceptance boundary
+        run: python tools/acceptance_report.py --junit verification.xml --output local-decision.json
+      - name: Install locked synthetic browser tools
+        shell: pwsh
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run browser:install
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm audit --json > browser-dependency-audit.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Synthetic browser journeys with report-only policy
+        run: python tools/run_browser_checks.py --csp-mode report-only
+      - name: Synthetic browser journeys with enforced policy
+        run: python tools/run_browser_checks.py --csp-mode enforce
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: synthetic-verification
+          path: |
+            verification.xml
+            verification-host.json
+            ${{ runner.temp }}/fxport-worker-timing/*.jsonl
+            local-decision.json
+            browser-dependency-audit.json
+            output/playwright/**/result.json
+            output/playwright/**/failure.json
+            output/playwright/**/*.log
+            output/playwright/**/*.png
+          retention-days: 7
+          if-no-files-found: ignore

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<script nonce="{{ csp_nonce }}" defer src="{{ url_for('static', filename='js/history.js') }}"></script>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script><header class="page-header"><h1>Transactions</h1><p>Your wallet activity and downloadable transaction receipts.</p></header><div id="transactions-list" class="record-list"></div><script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/transactions.js') }}"></script>
+<p class="support-link"><a href="/support">Get help with an account, order or payment</a></p>
+{% endblock %}

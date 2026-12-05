@@ -1,0 +1,3 @@
+-r requirements.in
+# Existing unittest cases also run under pytest; FXP-005 expands their scope.
+pytest==9.1.1

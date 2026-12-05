@@ -1,0 +1,12 @@
+{
+  "name": "fxport-browser-checks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Synthetic browser regression tooling only; no frontend runtime build",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "browser:install": "playwright-cli install-browser chromium --no-shell",
+    "test:browser": "python tools/run_browser_checks.py"
+  },
+  "devDependencies": { "@playwright/cli": "0.1.25" }
+}

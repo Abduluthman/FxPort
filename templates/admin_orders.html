@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<script defer nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/history.js') }}"></script>
+<header class="page-header"><h1>Orders and refunds</h1><p>Review exceptions using the original order or payment reference.</p></header><p>Reconcile the existing reference. Never replace or refund uncertain delivery by guessing.</p>
+<p id="admin-order-status" role="status" aria-live="polite"></p><button id="refresh-admin-orders" class="btn">Refresh</button>
+<div id="admin-orders-list" class="record-list"></div><form id="refund-form" class="form-section"><h2>Request a refund</h2>
+<div class="field"><label for="refund-kind">Refund type</label><select id="refund-kind" name="kind"><option value="purchase_wallet">Cancelled purchase to wallet</option><option value="external_payment">Paystack funding to original payment method</option></select></div>
+<div class="field"><label for="refund-reference">Original order/payment reference</label><input id="refund-reference" name="reference" required></div>
+<div class="field"><label for="refund-amount">Amount (NGN)</label><input id="refund-amount" name="amount" type="number" min="0.01" step="0.01" required></div>
+<div class="field"><label for="refund-reason">Reason</label><input id="refund-reason" name="reason" maxlength="500" required></div>
+<p>Purchase credits need confirmed cancellation. Funding refunds reserve available funds until confirmed cash repayment.</p>
+<button class="btn btn-primary">Queue refund request</button></form><h2>Refund records</h2><div id="admin-refunds-list" class="record-list"></div>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/admin_orders.js') }}"></script>
+{% endblock %}

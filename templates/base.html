@@ -1,0 +1,56 @@
+{% set titles = {'/': 'Travel data. A clear way through.', '/login': 'Sign in', '/register': 'Create account', '/account': 'Recover access', '/dashboard': 'Overview', '/wallet': 'Your wallet', '/fund-wallet': 'Add money', '/esim': 'Travel plans', '/orders': 'Your eSIM orders', '/transactions': 'Transactions', '/profile': 'Profile and identity', '/admin': 'Administration', '/admin/orders': 'Orders and refunds', '/payment-success': 'Payment confirmation', '/privacy': 'Privacy and your information', '/support': 'Support and account help', '/purchase-terms': 'Purchase information'} %}
+{% set page_name = request.path.strip('/').replace('/', '_').replace('-', '_') or 'home' %}
+{% macro icon(name) %}<svg class="icon" aria-hidden="true"><use href="{{ url_for('static', filename='design/icons/sprite.svg') }}#i-{{ name }}"></use></svg>{% endmacro %}
+{% macro navlink(path, label, glyph='') %}<a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{% if glyph %}{{ icon(glyph) }}{% endif %}{{ label }}</a>{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2446B9"><title>{{ titles.get(request.path, 'FxPort') }} · FxPort</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='design/logos/favicon-32.svg') }}">
+  <link rel="preload" href="{{ url_for('static', filename='design/fonts/PublicSans-VF.ttf') }}" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='design/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='2.1') }}">
+  <script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script nonce="{{ csp_nonce }}" defer src="{{ url_for('static', filename='js/shell.js') }}"></script>
+  <script nonce="{{ csp_nonce }}" defer src="{{ url_for('static', filename='js/session.js') }}"></script>
+</head>
+<body class="page-{{ page_name }}">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div id="notifications" role="status" aria-live="polite" aria-atomic="false"></div>
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="logo" href="/" aria-label="FxPort home"><img src="{{ url_for('static', filename='design/logos/fxport-blue.svg') }}" width="148" height="40" alt="FxPort"></a>
+    <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-content">{{ icon('menu') }} Menu</button>
+    <div id="nav-content" class="nav-content">
+      <div class="nav-left">
+        <div id="user-nav" class="auth-hidden">
+          {{ navlink('/dashboard', 'Overview', 'wallet') }}{{ navlink('/wallet', 'Wallet') }}{{ navlink('/esim', 'Travel plans', 'sim') }}{{ navlink('/orders', 'Orders') }}{{ navlink('/transactions', 'Transactions') }}
+        </div>
+        <div id="admin-nav" class="auth-hidden">
+          {{ navlink('/admin', 'Administration', 'user') }}<a href="/admin#kyc-section">Identity review</a><a href="/admin#transactions-section">Transactions</a><a href="/admin#audit-section">Audit trail</a>{{ navlink('/admin/orders', 'Orders & refunds') }}
+        </div>
+      </div>
+      {% if request.path in ['/', '/login', '/register', '/account', '/payment-success'] %}
+      <div class="public-nav">{{ navlink('/login', 'Sign in') }}{{ navlink('/register', 'Create account') }}</div>
+      {% endif %}
+      <div id="auth-controls" class="nav-right auth-hidden">
+        <div class="notif-wrapper">
+          <button id="notif-toggle" class="notif-btn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notif-panel">{{ icon('bell') }}<span id="notif-badge" class="notif-badge hidden">0</span></button>
+          <div id="notif-panel" class="notif-panel hidden"><div class="notif-header"><strong>Notifications</strong></div><div id="notif-list" class="notif-list"><div class="empty-state">No notifications</div></div></div>
+        </div>
+        {{ navlink('/profile', 'Profile') }}<button id="logout-btn" class="btn btn-secondary" type="button">Sign out</button>
+      </div>
+    </div>
+  </nav>
+</header>
+<aside id="session-warning" class="notice session-warning" hidden><p role="status">Your session ends in less than two minutes. Sign in again to keep this task open.</p><button id="session-extend" class="btn btn-secondary" type="button">Extend session</button></aside>
+<main id="main-content" class="container" tabindex="-1">{% block content %}{% endblock %}</main>
+<footer class="site-footer"><p>© {{ current_year|default(2026) }} FxPort. Travel connectivity, clearly.</p><div class="footer-links"><a href="/profile">Profile and identity</a><a href="/orders">Order history</a><a href="/support">Support</a><a href="/privacy">Privacy</a><a href="/purchase-terms">Purchase information</a></div></footer>
+<div id="loading" class="loading-overlay" role="status" aria-label="Working" aria-hidden="true"><div class="loading-label">Working. Please wait…</div></div>
+<dialog id="session-dialog" aria-labelledby="session-title" aria-describedby="session-status">
+  <h2 id="session-title">Sign in to continue</h2><p id="session-email"></p><p id="session-status" role="status" aria-live="polite"></p>
+  <form id="session-form"><div class="field"><label for="session-password">Account password</label><input id="session-password" type="password" required maxlength="128" autocomplete="current-password"></div><div class="actions"><button class="btn btn-primary">Sign in and keep this page</button><button id="session-leave" class="btn btn-secondary" type="button">Leave and go to sign in</button></div></form>
+</dialog>
+</body>
+</html>

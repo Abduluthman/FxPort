@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<script nonce="{{ csp_nonce }}" defer src="{{ url_for('static', filename='js/history.js') }}"></script>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+<header class="page-header"><h1>Your eSIM orders</h1><p>Follow delivery, open confirmed installation details and keep your receipts.</p></header>
+<p>Pending or uncertain orders are not ready to install. Keep the original reference when contacting support.</p>
+<p id="order-status" role="status" aria-live="polite"></p><button id="refresh-orders" class="btn">Refresh status</button>
+<div id="orders-list" class="record-list"></div><div class="section-heading"><h2>Refund history</h2></div><div id="refunds-list" class="record-list"></div>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/orders.js') }}"></script>
+<p class="support-link"><a href="/support">Get help with an account, order or payment</a></p>
+{% endblock %}

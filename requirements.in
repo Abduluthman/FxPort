@@ -1,0 +1,19 @@
+# Direct imports used by the application and migration scripts.
+Flask==3.1.3
+Flask-SQLAlchemy==3.1.1
+Flask-JWT-Extended==4.7.1
+Flask-Migrate==4.1.0
+Werkzeug==3.1.9
+SQLAlchemy==2.0.35
+alembic==1.16.1
+requests==2.33.0
+cryptography==50.0.2
+reportlab==4.4.9
+stripe==14.1.0
+
+# Document content validation (Pillow was already transitively locked).
+pillow==13.0.0
+pypdf==7.1.1
+
+# Supported Windows WSGI service entry point.
+waitress==3.0.2

@@ -1,0 +1,7 @@
+# Replace the reserved example hostname. Bind the app only to loopback.
+# Use one local TLS proxy and restrict port 8080 at the host firewall.
+fxport.example.invalid {
+    reverse_proxy 127.0.0.1:8080
+    # Access logs intentionally omitted: challenge/query values must not leak.
+    # The app emits safe request IDs and endpoint names to its service log.
+}

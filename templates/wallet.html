@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+<header class="page-header"><h1>Your wallet</h1><p>A clear view of the balance available for your next purchase.</p></header>
+<div class="grid"><section class="card card--stat"><p class="muted">Available to spend</p><p class="balance" id="wallet-balance" data-amount="0">Loading…</p><div class="card-actions"><a href="/fund-wallet" class="btn btn-primary">Add money</a><a href="/transactions" class="btn btn-secondary">View transactions</a></div></section><aside class="context-panel"><h2>How your balance works</h2><p>Payment confirmation is required before money is added. Funds reserved for an order are not available to spend again.</p><ul><li>Your balance keeps its recorded currency.</li><li>Check pending orders before repeating a purchase.</li><li>Find receipts in your transaction history.</li></ul></aside></div>
+<script nonce="{{ csp_nonce }}">document.addEventListener("DOMContentLoaded", () => {FxPortWallet.load(document.getElementById("wallet-balance")).catch(error => console.error(error.message));});</script>
+{% endblock %}

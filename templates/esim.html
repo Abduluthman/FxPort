@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="page-header"><h1>Find your travel plan.</h1><p>Review coverage, data allowance and the full NGN price before purchasing.</p></header>
+{% if config.ESIM_PROVIDER_MODE != 'disabled' %}
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/wallet.js') }}"></script>
+<p role="status" aria-live="polite">Test fixture provider. No usable eSIM is delivered. All-inclusive selling prices are in NGN.</p>
+<p><a href="/orders">View existing orders before starting another purchase</a></p>
+<p id="catalog-status" role="status" aria-live="polite"></p><div class="catalog-toolbar"><div class="field"><label for="catalog-country">Destination</label><select id="catalog-country"><option value="">All available destinations</option></select></div><p id="catalog-count" aria-live="polite"></p></div><div id="catalog" class="record-list"></div>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/purchase_intent.js') }}"></script>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/esim_catalog.js') }}"></script>
+{% elif config.TESTING and config.ESIM_SIMULATION_ENABLED %}
+<p role="status" aria-live="polite">Test simulation only. No usable eSIM is delivered.</p>
+<div id="packages" class="grid"><div class="empty-state">Loading test plans...</div></div>
+<script nonce="{{ csp_nonce }}" src="{{ url_for('static', filename='js/esim.js') }}"></script>
+{% else %}
+<section class="empty-state"><h2>Travel plans are on their way.</h2><p>eSIM purchases are not available yet. We’ll list reviewed plans once our connectivity service is ready.</p><a class="btn btn-secondary" href="/orders">View existing orders</a></section>
+{% endif %}
+{% endblock %}

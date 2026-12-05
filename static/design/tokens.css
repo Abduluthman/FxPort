@@ -1,0 +1,40 @@
+/* FxPort v1.0.0. Scoped token names; no application styles are overwritten. */
+:root {
+  --fx-blue: #2446B9;
+  --fx-blue-hover: #193792;
+  --fx-blue-soft: #EAF0FF;
+  --fx-ink: #152238;
+  --fx-text: #26364C;
+  --fx-muted: #4C5D73;
+  --fx-white: #FFFFFF;
+  --fx-paper: #F3F6FB;
+  --fx-line: #CCD4E0;
+  --fx-control: #738198;
+  --fx-lime: #D7E991;
+  --fx-success: #176348;
+  --fx-success-soft: #E9F5EE;
+  --fx-warning: #805300;
+  --fx-warning-soft: #FFF2D8;
+  --fx-danger: #A62E2A;
+  --fx-danger-soft: #FCEDEC;
+  --fx-info: #22509C;
+  --fx-info-soft: #EDF3FF;
+  --fx-space-4: 0.25rem;
+  --fx-space-8: 0.5rem;
+  --fx-space-12: 0.75rem;
+  --fx-space-16: 1rem;
+  --fx-space-24: 1.5rem;
+  --fx-space-32: 2rem;
+  --fx-space-48: 3rem;
+  --fx-space-64: 4rem;
+  --fx-space-96: 6rem;
+  --fx-font: "Fx Public Sans", "Segoe UI", sans-serif;
+  --fx-mono: "Fx Plex Mono", monospace;
+  --fx-radius-field: 4px;
+  --fx-radius-button: 6px;
+  --fx-radius-panel: 12px;
+  --fx-focus: 3px solid #2446B9;
+  --fx-motion-quick: 120ms;
+  --fx-motion-standard: 180ms;
+  --fx-ease: linear;
+}
